@@ -1,0 +1,104 @@
+
+    i[data-icon] {
+      --image: linear-gradient(transparent, transparent);
+      --size: 24px;
+      --color: currentColor;
+      
+      display: inline-block;
+      width: var(--size);
+      height: var(--size);
+      min-width: var(--size);
+      min-height: var(--size);
+      
+      mask: var(--image) center/contain no-repeat;
+      -webkit-mask: var(--image) center/contain no-repeat;
+      background-color: var(--color);
+      
+      vertical-align: middle;
+    }
+
+    /* Размеры */
+    i[data-icon].icon-sm { --size: 2rem; }
+    i[data-icon].icon-md { --size: 3rem; }
+    i[data-icon].icon-lg { --size:  6rem}
+    i[data-icon].icon-xl { --size: 7.2rem; }
+
+    /* Цвета */
+    i[data-icon].icon-primary { --color: #FFC3C3;; }
+    i[data-icon].icon-success { --color: #005400; }
+    i[data-icon].icon-danger { --color: #dc3545; }
+    i[data-icon].icon-warning { --color: #ffc107; }
+    i[data-icon].icon-white { --color: white; }
+    i[data-icon].icon-black { --color: black; }
+
+    /* SVG иконки */
+    i[data-icon="vk"] {
+      --image: url('icon/vk.svg');
+    }
+
+    i[data-icon="telegram"] {
+      --image: url('icon/telegram.svg');
+    }
+
+    i[data-icon="inst"] {
+      --image: url('icon/instagram.svg');
+    }
+
+    i[data-icon="calendar"] {
+      --image: url('icon/calendar.svg');
+    }
+
+
+    i[data-icon="master"] {
+      --image: url('icon/master.svg');
+    }
+
+
+    i[data-icon="account"] { --image: url('icon/account.png');
+  }
+
+
+  i[data-icon="doctor"] {
+      --image: url('icon/doctor.png');
+    }
+
+
+    i[data-icon="hand"] {
+      --image: url('icon/hand.png');
+    }
+
+
+    i[data-icon="document"] {
+      --image: url('icon/document.png');
+    }
+
+
+    i[data-icon="result"] {
+      --image: url('icon/result.png');
+    }
+
+
+
+    i[data-icon="service"] {
+      --image: url('icon/service.png');
+    }
+
+    i[data-icon="plus"] {
+      --image: url('icon/plus.svg');
+    }
+
+ i[data-icon="place"] {
+      --image: url('icon/place-outline.svg');
+    }
+ i[data-icon="phone"] {
+      --image: url('icon/phone-outline.svg');
+    }
+    i[data-icon="phone-header"] {
+      --image: url('icon/phone-header.png');
+    }
+ i[data-icon="time"] {
+      --image: url('icon/time-line.svg');
+    }
+ i[data-icon="email"] {
+      --image: url('icon/email.svg');
+    }

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аудио Клиник — диагностика и восстановление слуха в Самаре</title>
+    <meta name="description" content="Проверка слуха, подбор слуховых аппаратов, консультация сурдолога. Бесплатная диагностика в клинике Аудио Клиник. Запишитесь онлайн!">
+    <link rel="stylesheet" href="icon.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/LOGO.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <style>
+    /* === ВСТАВЬ СЮДА ВЕСЬ ТВОЙ CSS ИЗ ФАЙЛА === */
+    /* ... (весь твой код из Pasted_Text_1769181170190.txt) ... */
+
+    /* === ДОПОЛНЕНИЯ ДЛЯ ЛИЧНОГО КАБИНЕТА === */
+    .dashboard-layout {
+      display: flex;
+      min-height: calc(100vh - 16rem); /* учитываем padding-top из body */
+      margin-top: 2rem;
+    }
+
+    .sidebar-account {
+      width: 260px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.08);
+      padding: 2rem 0;
+      position: sticky;
+      top: 2rem;
+      height: fit-content;
+    }
+
+    .sidebar-account h3 {
+      padding: 0 2rem 1.5rem;
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      border-bottom: 1px solid #e9ecef;
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-account {
+      list-style: none;
+      padding: 0 2rem;
+      margin: 0;
+    }
+
+    .nav-account li {
+      margin-bottom: 0.8rem;
+    }
+
+    .nav-account a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--black);
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: all 0.2s ease;
+      font-size: 1.6rem;
+    }
+
+    .nav-account a:hover,
+    .nav-account a.active {
+      background-color: #eaf9ea;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+    }
+
+    .main-account {
+      flex: 1;
+      padding: 0 2rem;
+      max-width: calc(100% - 280px);
+    }
+
+    .account-section {
+      display: none;
+      background: #ffffff;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: 0 0.4rem 2rem rgba(0, 0, 0, 0.08);
+    }
+
+    .account-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Мобильная версия */
+    @media (max-width: 768px) {
+      .dashboard-layout {
+        flex-direction: column;
+        margin-top: 1rem;
+      }
+
+      .sidebar-account {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        max-width: 320px;
+        height: 100vh;
+        z-index: 1002;
+        border-radius: 0;
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        transition: left 0.3s ease, transform 0.3s ease;
+      }
+
+      .sidebar-account.open {
+        left: 0;
+      }
+
+      .main-account {
+        padding: 1rem;
+        max-width: 100%;
+      }
+
+      .mobile-menu-toggle {
+        display: block;
+        position: fixed;
+        top: 1.5rem;
+        left: 1.5rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius);
+        font-size: 1.4rem;
+        cursor: pointer;
+        z-index: 1001;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+      }
+
+      .overlay.active {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+<header id="header-container" class="header--account">
+  <div class="container">
+    <div class="header">
+      <div class="logo-header">
+        <a href="index.php"><img src="img/logo.svg" alt="Логотип клиники"></a>
+        <!-- На страницах ЛК контактную информацию можно скрыть или оставить — по желанию -->
+        <div class="header-contact">
+          <div class="header-phone">
+            <i class="icon-success icon-sm" data-icon="phone-header"></i>
+            <a href="tel:+79271232323">+7(927) 123-23-23</a>
+          </div>
+          <p>ул.Коммунистическая 132<br>Пн-Пт: 9:00-17:00</p>
+        </div>
+      </div>
+
+      <!-- Бургер-меню остаётся -->
+      <button class="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="right-header">
+        <!-- Кнопку "Записаться" можно убрать в ЛК, если не нужна -->
+        <a href="appointment-diplom.php" class="btn btn--primary">Записаться на прием</a>
+        <div class="account">
+          <a href="profile.php">
+            <p>Мой кабинет</p>
+            <i class="icon-black icon-md" data-icon="account"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Навигация: будет видна ТОЛЬКО на мобильных -->
+    <div class="navigation navigation--account">
+      <a href="../design/index.php">Главная</a>
+      <a href="../design/catalog.php">Каталог аппаратов</a>
+      <a href="../design/services.php">Услуги</a>
+      <a href="/">Специалисты</a>
+      <a href="../design/articles.php">Статьи</a>
+      <a href="../design/contact.php">Контакты</a>
+
+      <div class="mobile-only">
+        <a href="profile.php" class="mobile-account-link">
+          <i class="icon-black icon-md" data-icon="account"></i>
+          Мой кабинет
+        </a>
+      </div>
+      <div class="mobile-only">
+        <a href="appointment-diplom.php" class="button-mobile">Записаться на прием</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Скрипт остаётся без изменений -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const headerContainer = document.querySelector('#header-container');
+    const navigation = document.querySelector('.navigation--account');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+
+    if (!mobileMenuBtn || !navigation) return;
+
+    mobileMenuBtn.addEventListener('click', function () {
+      navigation.classList.toggle('active');
+      mobileMenuBtn.classList.toggle('active');
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navigation.classList.remove('active');
+        mobileMenuBtn.classList.remove('active');
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 576) {
+        navigation.classList.remove('active');
+        mobileMenuBtn.classList.remove('active');
+      }
+    });
+
+    window.addEventListener('scroll', function () {
+      headerContainer.classList.toggle('scrolled', window.scrollY > 100);
+    });
+  });
+</script>
+
+  <div class="container">
+    <div class="dashboard-layout">
+      <!-- Боковое меню -->
+      <aside class="sidebar-account" id="sidebar">
+        <h3>Личный кабинет</h3>
+        <ul class="nav-account">
+          <li><a href="#" class="active" data-target="profile">Мой профиль</a></li>
+          <li><a href="#" data-target="appointments">Мои записи</a></li>
+          <li><a href="#" data-target="recommendations">Рекомендации</a></li>
+          <li><a href="#" data-target="fss">Электронный сертификат</a></li>
+          <li><a href="#" data-target="settings">Настройки</a></li>
+        </ul>
+      </aside>
+
+      <!-- Основной контент -->
+      <main class="main-account">
+        <section id="profile" class="account-section active">
+          <h2>Мой профиль</h2>
+          <p>Здесь отображается информация о вашем аккаунте: имя, email, номер телефона и история обращений.</p>
+        </section>
+
+        <section id="appointments" class="account-section">
+          <h2>Мои записи</h2>
+          <p>Список ваших предстоящих и прошедших визитов в клинику. Вы можете отменить или перенести запись.</p>
+        </section>
+
+        <section id="recommendations" class="account-section">
+          <h2>Рекомендации врача</h2>
+          <p>Персональные рекомендации от вашего сурдолога: уход за слуховым аппаратом, упражнения, советы.</p>
+        </section>
+
+        <section id="fss" class="account-section">
+          <h2>Электронный сертификат ФСС</h2>
+          <p>Информация о вашем сертификате, статусе компенсации и документах для подачи заявки.</p>
+        </section>
+
+        <section id="settings" class="account-section">
+          <h2>Настройки</h2>
+          <p>Измените пароль, настройте уведомления или свяжитесь с техподдержкой.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navLinks = document.querySelectorAll('.nav-account a');
+      const sections = document.querySelectorAll('.account-section');
+      const sidebar = document.getElementById('sidebar');
+      const menuToggle = document.getElementById('menuToggle');
+      const overlay = document.getElementById('overlay');
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+
+          // Убираем активный класс
+          navLinks.forEach(l => l.classList.remove('active'));
+          sections.forEach(s => s.classList.remove('active'));
+
+          // Добавляем активный
+          link.classList.add('active');
+          const targetId = link.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+
+          // Закрываем меню на мобильных
+          if (window.innerWidth <= 768) {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+          }
+        });
+      });
+
+      // Мобильное меню
+      menuToggle?.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+      });
+
+      overlay?.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove('open');
+          overlay.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
